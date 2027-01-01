@@ -27,6 +27,12 @@ jobs:
       - name: Unzip project
         run: unzip -o Pranti.zip -d .
 
+      - name: Strip google-services plugin
+        run: |
+          find Pranti -name "build.gradle*" -o -name "libs.versions.toml" | while read f; do
+            sed -i '/google-services/d; /google\.gms/d' "$f"
+          done
+
       - name: Build Debug APK
         run: |
           cd Pranti
