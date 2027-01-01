@@ -22,7 +22,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.13'
 
       - name: Unzip project
         run: unzip -o Pranti.zip -d .
@@ -37,4 +37,3 @@ jobs:
         with:
           name: app-debug-apk
           path: Pranti/app/build/outputs/apk/debug/*.apk
-
